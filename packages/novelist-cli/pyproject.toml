@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novelist-cli"
+version = "0.1.0"
+description = "Command line interface for the novelist local agent engine."
+requires-python = ">=3.11"
+dependencies = [
+  "novelist-core==0.1.0",
+  "typer>=0.12.0",
+  "rich>=13.0.0",
+]
+
+# 透传 novelist-core 的可选 extras：novel ask/chat 等命令在无 extras 时自动降级
+# （记忆用 InMemorySaver、RAG 跳过），按需装以启用增强能力。
+[project.optional-dependencies]
+redis = ["novelist-core[redis]"]
+rag = ["novelist-core[rag]"]
+all = ["novelist-core[all]"]
+
+[project.scripts]
+novel = "novelist_cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novelist_cli"]

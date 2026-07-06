@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novelist-core"
+version = "0.1.0"
+description = "Reusable core for the local open-source novelist agent engine."
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  # python-dotenv 不再直接声明——它是 pydantic-settings 的传递依赖
+  # (env_file 功能所需),直接声明会冗余。
+  "pyyaml>=6.0",
+  "deepagents>=0.6.10",
+  "langchain-openai>=0.3.0",
+  # langchain_core 运行时 import httpx，但上游 langchain-core/deepagents 均未声明该依赖；
+  # 在此显式兜底，避免极简默认安装（不带 [dev]）时 `novel ask` 因 No module named 'httpx' 崩。
+  "httpx>=0.27.0",
+  # RAG 检索走 sqlite3 FTS5(标准库) + jieba 中文分词——零服务、纯本地。
+  # jieba 首次 cut 加载默认词典(~8MB, 进程级只一次),开销可接受。
+  "jieba>=0.42",
+]
+
+# 可选增强：默认极简安装（项目/章节/档案元数据 + LLM Agent + 本地 BM25 检索, 内存记忆）。
+# 跨会话记忆持久化 → [redis]；全功能 → [all]。
+# RAG 已随默认 deps(FTS5 + jieba)就绪, 不再需要单独 [rag] extra 或 Ollama 服务。
+# checkpointer / redis 已做惰性 import, 缺包时 import novelist_core 不崩, 运行时降级为内存记忆。
+[project.optional-dependencies]
+redis = ["redis>=5.0.0,<8.0.0", "langgraph-checkpoint-redis>=0.4.1"]
+dev = ["pytest>=8.0.0", "pip-tools>=7.4.0"]   # 测试 + 锁文件生成（pip-compile）
+all = ["novelist-core[redis]"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novelist_core"]

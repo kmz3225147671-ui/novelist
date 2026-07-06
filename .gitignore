@@ -1,0 +1,52 @@
+# 凭据
+.env
+.env.local
+
+# Python 虚拟环境
+env/
+venv/
+.venv/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 测试/构建副产物
+chapters/999-*.md
+log/test-log.md
+dist/
+dist-*/
+build/
+packages/**/dist/
+packages/**/build/
+
+# 运行时日志/数据（不应入库）
+*.log
+storage/
+.novel/
+
+# 个人助手状态
+.claude/
+
+# 本地 DB / 覆盖率
+*.sqlite3
+*.sqlite
+.coverage
+htmlcov/
+

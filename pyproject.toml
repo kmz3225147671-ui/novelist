@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novelist-workspace"
+version = "0.1.0"
+description = "Monorepo workspace for novelist core, CLI, and skills packages."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+  "packages/novelist-core",
+  "packages/novelist-cli",
+  "packages/novelist-skills",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 只收集 test_*.py（集成测试 integration_*.py 不被 pytest 收集，手动运行）
+python_files = ["test_*.py"]
+addopts = "-q"

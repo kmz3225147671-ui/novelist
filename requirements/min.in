@@ -1,0 +1,5 @@
+# 极简默认安装锁输入（无 extras；RAG 已随默认 deps 的 jieba 就绪）。
+# 重新生成:  pip-compile requirements/min.in -o requirements/min.txt
+-e packages/novelist-core
+-e packages/novelist-cli
+-e packages/novelist-skills

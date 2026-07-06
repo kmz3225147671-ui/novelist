@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novelist-skills"
+version = "0.1.0"
+description = "Skill zip builder for Claude Code, Codex, OpenClaw, Trae, and generic agent tools."
+requires-python = ">=3.11"
+dependencies = [
+  "novelist-core==0.1.0",
+]
+
+[project.scripts]
+novelist-skill = "novelist_skills.build:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novelist_skills"]

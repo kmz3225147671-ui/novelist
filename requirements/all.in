@@ -1,0 +1,5 @@
+# 全功能安装锁输入（[all]=[redis]；RAG 已随默认 deps 的 jieba 就绪, 不再有 [rag]）。
+# 重新生成:  pip-compile requirements/all.in -o requirements/all.txt
+-e packages/novelist-core[all]
+-e packages/novelist-cli[all]
+-e packages/novelist-skills
